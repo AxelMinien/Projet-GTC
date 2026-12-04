@@ -31,32 +31,40 @@ class MotDePasseController extends AbstractController
             $utilisateur = $repo->findOneBy(['email' => $email]);
 
             if ($utilisateur) {
-                // Le token en clair part dans l'e-mail, seul son hash est stocké en base
-                $token = bin2hex(random_bytes(32));
-                $utilisateur->setResetToken(hash('sha256', $token));
-                $utilisateur->setResetTokenExpiresAt(new \DateTimeImmutable('+1 hour'));
-                $em->flush();
+                $maintenant = new \DateTimeImmutable();
+                $expirationActuelle = $utilisateur->getResetTokenExpiresAt();
 
-                $lien = $this->generateUrl(
-                    'app_reinitialisation',
-                    ['token' => $token],
-                    UrlGeneratorInterface::ABSOLUTE_URL
-                );
+                // Le token dure 15 min : s'il expire dans plus de 10 min, il a été envoyé il y a moins de 5 min
+                if ($expirationActuelle !== null && $expirationActuelle > $maintenant->modify('+10 minutes')) {
+                    $erreur = 'Un e-mail a déjà été envoyé récemment. Veuillez patienter 5 minutes avant de réessayer.';
+                } else {
+                    // Le token en clair part dans l'e-mail, seul son hash est stocké en base
+                    $token = bin2hex(random_bytes(32));
+                    $utilisateur->setResetToken(hash('sha256', $token));
+                    $utilisateur->setResetTokenExpiresAt($maintenant->modify('+15 minutes'));
+                    $em->flush();
 
-                $prenom = htmlspecialchars((string) $utilisateur->getPrenom());
-                $mail = (new Email())
-                    ->from('taskmanager.projet@gmail.com') // ton adresse Gmail du projet
-                    ->to($utilisateur->getEmail())
-                    ->subject('Réinitialisation de votre mot de passe')
-                    ->text("Bonjour,\n\nPour choisir un nouveau mot de passe, ouvrez ce lien (valable 1 heure) :\n$lien\n\nSi vous n'êtes pas à l'origine de cette demande, ignorez ce message.")
-                    ->html("<p>Bonjour $prenom,</p>"
-                        . "<p>Pour choisir un nouveau mot de passe, cliquez ici : <a href=\"$lien\">Réinitialiser mon mot de passe</a></p>"
-                        . "<p>Ce lien est valable 1 heure. Si vous n'êtes pas à l'origine de cette demande, ignorez ce message.</p>");
+                    $lien = $this->generateUrl(
+                        'app_reinitialisation',
+                        ['token' => $token],
+                        UrlGeneratorInterface::ABSOLUTE_URL
+                    );
 
-                try {
-                    $mailer->send($mail);
-                } catch (TransportExceptionInterface) {
-                    $erreur = "L'e-mail n'a pas pu être envoyé. Réessayez plus tard.";
+                    $prenom = htmlspecialchars((string) $utilisateur->getPrenom());
+                    $mail = (new Email())
+                        ->from('taskmanager.projet@gmail.com') // ton adresse Gmail du projet
+                        ->to($utilisateur->getEmail())
+                        ->subject('Réinitialisation de votre mot de passe')
+                        ->text("Bonjour,\n\nPour choisir un nouveau mot de passe, ouvrez ce lien (valable 15 minutes) :\n$lien\n\nSi vous n'êtes pas à l'origine de cette demande, ignorez ce message.")
+                        ->html("<p>Bonjour $prenom,</p>"
+                            . "<p>Pour choisir un nouveau mot de passe, cliquez ici : <a href=\"$lien\">Réinitialiser mon mot de passe</a></p>"
+                            . "<p>Ce lien est valable 15 minutes. Si vous n'êtes pas à l'origine de cette demande, ignorez ce message.</p>");
+
+                    try {
+                        $mailer->send($mail);
+                    } catch (TransportExceptionInterface) {
+                        $erreur = "L'e-mail n'a pas pu être envoyé. Réessayez plus tard.";
+                    }
                 }
             }
 
