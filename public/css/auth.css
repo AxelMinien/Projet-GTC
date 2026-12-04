@@ -1,0 +1,189 @@
+/* ===== Pages de connexion et d'inscription (fichier unique) ===== */
+
+:root {
+    --accent: #0e7c86;
+    --accent-dark: #0a5c64;
+}
+
+/* Fond aux couleurs du projet (dégradé de secours si l'image est absente) */
+html, body {
+    min-height: 100vh;
+    background-color: var(--accent) !important;
+    background-image: url('../images/login-bg.svg'), linear-gradient(135deg, #0a5c64, #16a4b0) !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+
+.login-wrapper,
+.login-wrapper * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.login-wrapper {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    font-family: system-ui, -apple-system, sans-serif;
+    color: #111827;
+}
+
+.login-inner {
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-wrapper .login-brand {
+    display: block;
+    color: #ffffff !important;
+    text-align: center;
+    margin-bottom: 1.25rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.login-card {
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.login-card h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.subtitle {
+    color: #6b7280;
+    font-size: 0.925rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.15rem;
+}
+
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.4rem;
+}
+
+.login-card label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    display: block;
+}
+
+.label-row label {
+    margin-bottom: 0;
+}
+
+.login-card input[type="text"],
+.login-card input[type="email"],
+.login-card input[type="password"] {
+    width: 100%;
+    background: #ffffff !important;
+    color: #111827;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.login-card input[type="text"]:focus,
+.login-card input[type="email"]:focus,
+.login-card input[type="password"]:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(14, 124, 134, 0.2);
+}
+
+.login-wrapper .forgot-link,
+.login-wrapper .signup-text a {
+    color: var(--accent) !important;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.forgot-link:hover,
+.signup-text a:hover {
+    text-decoration: underline;
+}
+
+.login-card .checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: #374151;
+    margin-bottom: 1.5rem;
+    cursor: pointer;
+}
+
+.checkbox-group input {
+    accent-color: var(--accent);
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--accent);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-submit:hover {
+    background-color: var(--accent-dark);
+}
+
+.signup-text {
+    margin-top: 1.25rem;
+    text-align: center;
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+/* Messages Symfony */
+.success,
+.error {
+    padding: 0.7rem 0.9rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.success { background: #dcfce7; color: #166534; }
+.error { background: #fee2e2; color: #b91c1c; }
+
+/* ----- Inscription : prénom et nom côte à côte ----- */
+.login-wrapper .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+@media (max-width: 420px) {
+    .login-wrapper .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+/* Repli : cache les boutons de navigation de base.html.twig sur cette page */
+.btn-solid.btn-styled { display: none !important; }
