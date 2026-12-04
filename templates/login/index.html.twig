@@ -1,0 +1,77 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
+{% endblock %}
+
+{# Cache la barre de boutons de base.html.twig sur cette page #}
+{% block navigation %}{% endblock %}
+
+{% block body %}
+    <main class="login-wrapper">
+        <div class="login-inner">
+            <a class="login-brand" href="{{ path('app_acceuille') }}">TaskManager</a>
+
+            <form class="login-card" method="post">
+                <h1>Connexion</h1>
+                <p class="subtitle">Accédez à votre espace personnel</p>
+
+                {% for message in app.flashes('success') %}
+                    <div class="success" role="status">✅ {{ message }}</div>
+                {% endfor %}
+
+                {% if utilisateur|default(false) %}
+                    <div class="success" role="status">✅ Connexion réussie ! Bienvenue {{ utilisateur.nomComplet }}</div>
+                    <meta http-equiv="refresh" content="3; url={{ path('app_acceuille') }}">
+                {% endif %}
+
+                {% if erreur|default(false) %}
+                    <div class="error" role="alert">❌ {{ erreur }}</div>
+                {% endif %}
+
+                <div class="form-group">
+                    <label for="email">Adresse e-mail</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ email|default('') }}"
+                        placeholder="nom@exemple.fr"
+                        autocomplete="email"
+                        required
+                        autofocus
+                    />
+                </div>
+
+                <div class="form-group">
+                    <div class="label-row">
+                        <label for="password">Mot de passe</label>
+                        <a href="{{ path('app_mot_de_passe_oublie') }}" class="forgot-link">Mot de passe oublié ?</a>
+                    </div>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="••••••••"
+                        autocomplete="current-password"
+                        required
+                    />
+                </div>
+
+                <label class="checkbox-group">
+                    <input type="checkbox" name="remember" />
+                    <span>Se souvenir de moi</span>
+                </label>
+
+                <button type="submit" class="btn-submit">Se connecter</button>
+
+                <p class="signup-text">
+                    Pas encore de compte ? <a href="{{ path('app_inscription') }}">Créer un compte</a>
+                </p>
+            </form>
+        </div>
+    </main>
+{% endblock %}

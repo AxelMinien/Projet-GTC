@@ -1,0 +1,65 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau mot de passe{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
+{% endblock %}
+
+{# Cache la barre de boutons de base.html.twig sur cette page #}
+{% block navigation %}{% endblock %}
+
+{% block body %}
+    <main class="login-wrapper">
+        <div class="login-inner">
+            <a class="login-brand" href="{{ path('app_acceuille') }}">TaskManager</a>
+
+            {% if valide %}
+                <form class="login-card" method="post">
+                    <h1>Nouveau mot de passe</h1>
+                    <p class="subtitle">Choisissez un nouveau mot de passe pour votre compte.</p>
+
+                    {% if erreur|default(false) %}
+                        <div class="error" role="alert">❌ {{ erreur }}</div>
+                    {% endif %}
+
+                    <div class="form-group">
+                        <label for="password">Nouveau mot de passe</label>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="••••••••"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                            autofocus
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password_confirm">Confirmer le mot de passe</label>
+                        <input
+                            type="password"
+                            id="password_confirm"
+                            name="password_confirm"
+                            placeholder="••••••••"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        />
+                    </div>
+
+                    <button type="submit" class="btn-submit">Changer le mot de passe</button>
+                </form>
+            {% else %}
+                <div class="login-card">
+                    <h1>Lien invalide</h1>
+                    <p class="subtitle">Ce lien est invalide ou a expiré. Faites une nouvelle demande.</p>
+                    <a class="btn-submit" style="display:block;text-align:center;text-decoration:none;" href="{{ path('app_mot_de_passe_oublie') }}">Refaire une demande</a>
+                </div>
+            {% endif %}
+        </div>
+    </main>
+{% endblock %}
