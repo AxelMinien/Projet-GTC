@@ -17,13 +17,10 @@
 
             <form class="login-card" method="post">
                 <h1>Mot de passe oublié</h1>
-                <p class="subtitle">Entrez votre adresse e-mail, nous vous enverrons un lien valable 15 minutes pour choisir un nouveau mot de passe.</p>
+                <p class="subtitle">Entrez votre adresse e-mail, nous vous enverrons un lien pour choisir un nouveau mot de passe.</p>
 
                 {% if message|default(false) %}
-                    <div class="success" role="status">
-                        ✅ {{ message }}
-                        <br><small>Vous pourrez demander un nouvel envoi dans 5 minutes.</small>
-                    </div>
+                    <div class="success" role="status">✅ {{ message }}</div>
                 {% endif %}
 
                 {% if erreur|default(false) %}
@@ -44,7 +41,7 @@
                     />
                 </div>
 
-                <button type="submit" class="btn-submit">Envoyer le lien</button>
+                <button type="submit" class="btn-submit" id="btn-envoyer" data-attente="{{ attente|default(0) }}">Envoyer le lien</button>
 
                 <p class="signup-text">
                     <a href="{{ path('app_login') }}">Retour à la connexion</a>
@@ -52,4 +49,30 @@
             </form>
         </div>
     </main>
+
+    <script>
+        // Désactive le bouton pendant l'attente avant de pouvoir renvoyer un mail
+        (function () {
+            var btn = document.getElementById('btn-envoyer');
+            var reste = parseInt(btn.dataset.attente, 10) || 0;
+            if (reste <= 0) { return; }
+            var texte = 'Envoyer le lien';
+            btn.disabled = true;
+            btn.style.opacity = '.6';
+            btn.style.cursor = 'not-allowed';
+            btn.textContent = 'Renvoyer dans ' + reste + ' s';
+            var minuteur = setInterval(function () {
+                reste--;
+                if (reste <= 0) {
+                    clearInterval(minuteur);
+                    btn.disabled = false;
+                    btn.textContent = texte;
+                    btn.style.opacity = '';
+                    btn.style.cursor = '';
+                    return;
+                }
+                btn.textContent = 'Renvoyer dans ' + reste + ' s';
+            }, 1000);
+        })();
+    </script>
 {% endblock %}
