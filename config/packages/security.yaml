@@ -17,6 +17,7 @@ security:
             provider: app_user_provider
             custom_authenticators:
                 - App\Security\LoginAuthenticator
+            entry_point: App\Security\LoginAuthenticator
             remember_me:
                 secret: '%kernel.secret%'
                 lifetime: 2592000
