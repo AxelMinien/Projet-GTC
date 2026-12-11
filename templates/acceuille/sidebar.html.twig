@@ -1,0 +1,70 @@
+{% set route = app.request.attributes.get('_route') %}
+
+<aside class="sidebar">
+    <details class="menu-section" open>
+        <summary>Mes projets</summary>
+        <ul>
+            <li><a href="#">Refonte du site vitrine</a></li>
+            <li><a href="#">Application mobile</a></li>
+            <li><a href="{{ path('app_projet_new') }}" class="{{ route == 'app_projet_new' ? 'active' : '' }}">Nouveau projet</a></li>
+            <li><a href="#">Inviter des membres</a></li>
+        </ul>
+    </details>
+
+    <details class="menu-section" open>
+        <summary>Tâches</summary>
+        <ul>
+            <li><a href="{{ path('app_tache_index') }}" class="{{ route == 'app_tache_index' ? 'active' : '' }}">Mes tâches</a></li>
+            <li><a href="{{ path('app_tache_new') }}" class="{{ route == 'app_tache_new' ? 'active' : '' }}">Créer une tâche</a></li>
+            <li><a href="#">Affectées à moi</a></li>
+            <li><a href="#">Échéances proches</a></li>
+        </ul>
+    </details>
+
+    <details class="menu-section" open>
+        <summary>Tableau de bord</summary>
+        <ul>
+            <li><a href="#">Vue d'ensemble</a></li>
+            <li><a href="#">Avancement par projet</a></li>
+            <li><a href="#">Graphiques</a></li>
+        </ul>
+    </details>
+
+    <details class="menu-section" open>
+        <summary>Recherche et filtres</summary>
+        <ul>
+            <li><a href="{{ path('app_utilisateur_index') }}">Par utilisateur</a></li>
+            <li><a href="#">Par statut</a></li>
+            <li><a href="{{ path('app_projet_index') }}">Par projet</a></li>
+            <li><a href="#">Par priorité</a></li>
+        </ul>
+    </details>
+
+    <details class="menu-section" open>
+        <summary>Notifications</summary>
+        <ul>
+            <li><a href="#">Non lues</a></li>
+            <li><a href="#">Journal d'activité</a></li>
+            <li><a href="#">Préférences d'e-mail</a></li>
+        </ul>
+    </details>
+
+    <details class="menu-section" open>
+        <summary>Mon compte</summary>
+        <ul>
+            <li><a href="#">Profil</a></li>
+            <li><a href="#">Mot de passe</a></li>
+            <li><a href="#">Déconnexion</a></li>
+        </ul>
+    </details>
+
+    {% if is_granted('ROLE_ADMIN') %}
+    <details class="menu-section" open>
+        <summary>Administration</summary>
+        <ul>
+            <li><a href="{{ path('app_utilisateur_index') }}" class="{{ route == 'app_utilisateur_index' ? 'active' : '' }}">Utilisateurs et rôles</a></li>
+            <li><a href="{{ path('app_projet_index') }}" class="{{ route == 'app_projet_index' ? 'active' : '' }}">Tous les projets</a></li>
+        </ul>
+    </details>
+    {% endif %}
+</aside>

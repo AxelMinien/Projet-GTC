@@ -17,6 +17,7 @@ class LoginAuthenticator extends AbstractAuthenticator implements Authentication
     public function __construct(
         private UrlGeneratorInterface $urlGenerator
     ) {}
+
     public function start(Request $request, ?AuthenticationException $authException = null): Response
     {
         $request->getSession()->getFlashBag()->add(
@@ -24,7 +25,6 @@ class LoginAuthenticator extends AbstractAuthenticator implements Authentication
             'Vous devez vous connecter ou vous reconnecter pour accéder à cette page.'
         );
 
-        // Remplacez 'app_login' par le nom exact de votre route de connexion
         return new RedirectResponse($this->urlGenerator->generate('app_login'));
     }
 
@@ -38,18 +38,13 @@ class LoginAuthenticator extends AbstractAuthenticator implements Authentication
         throw new \LogicException('Cet authenticator est utilisé uniquement pour la connexion manuelle.');
     }
 
-    public function onAuthenticationSuccess(
-        Request $request,
-        TokenInterface $token,
-        string $firewallName
-    ): ?Response {
+    public function onAuthenticationSuccess(Request $request, TokenInterface $token, string $firewallName): ?Response
+    {
         return null;
     }
 
-    public function onAuthenticationFailure(
-        Request $request,
-        AuthenticationException $exception
-    ): ?Response {
+    public function onAuthenticationFailure(Request $request, AuthenticationException $exception): ?Response
+    {
         return null;
     }
 }
