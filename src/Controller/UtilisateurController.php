@@ -1,96 +1,105 @@
 <?php
 
-namespace App\Entity;
+namespace App\Controller;
 
+use App\Entity\Utilisateur;
+use App\Form\UtilisateurType;
 use App\Repository\UtilisateurRepository;
-use Doctrine\Common\Collections\ArrayCollection;
-use Doctrine\Common\Collections\Collection;
-use Doctrine\DBAL\Types\Types;
-use Doctrine\ORM\Mapping as ORM;
-use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
-use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
-use Symfony\Component\Security\Core\User\UserInterface;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
 
-#[ORM\Entity(repositoryClass: UtilisateurRepository::class)]
-#[ORM\Table(name: 'utilisateur')]
-#[UniqueEntity(fields: ['email'], message: 'Un compte existe déjà avec cet email.')]
-class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
+#[Route('/utilisateur')]
+final class UtilisateurController extends AbstractController
 {
-    #[ORM\Id]
-    #[ORM\GeneratedValue]
-    #[ORM\Column(name: 'id_utilisateur')]
-    private ?int $id = null;
-
-    #[ORM\Column(length: 100)]
-    private ?string $nom = null;
-
-    #[ORM\Column(length: 100)]
-    private ?string $prenom = null;
-
-    #[ORM\Column(length: 180, unique: true)]
-    private ?string $email = null;
-
-    #[ORM\Column(name: 'mot_de_passe')]
-    private ?string $motDePasse = null;
-
-    #[ORM\Column(length: 30)]
-    private string $role = 'ROLE_USER';
-
-    // Réinitialisation du mot de passe : hash du token + date d'expiration
-    #[ORM\Column(name: 'reset_token', length: 64, nullable: true)]
-    private ?string $resetToken = null;
-
-    #[ORM\Column(name: 'reset_token_expires_at', type: Types::DATETIME_IMMUTABLE, nullable: true)]
-    private ?\DateTimeImmutable $resetTokenExpiresAt = null;
-
-    // Nom du fichier de la photo de profil (stockée dans public/uploads/profils/)
-    #[ORM\Column(name: 'photo', length: 255, nullable: true)]
-    private ?string $photo = null;
-
-    #[ORM\OneToMany(targetEntity: Projet::class, mappedBy: 'createur')]
-    private Collection $projetsCrees;
-
-    #[ORM\OneToMany(targetEntity: EstMembre::class, mappedBy: 'utilisateur', orphanRemoval: true)]
-    private Collection $estMembres;
-
-    #[ORM\OneToMany(targetEntity: Tache::class, mappedBy: 'affecteA')]
-    private Collection $tachesAffectees;
-
-    public function __construct()
-    {
-        $this->projetsCrees = new ArrayCollection();
-        $this->estMembres = new ArrayCollection();
-        $this->tachesAffectees = new ArrayCollection();
+    // LISTE DES UTILISATEURS
+    #[Route('/', name: 'app_utilisateur_index', methods: ['GET'])]
+    public function index(
+        UtilisateurRepository $utilisateurRepository
+    ): Response {
+        return $this->render('utilisateur/index.html.twig', [
+            'utilisateurs' => $utilisateurRepository->findAll(),
+        ]);
     }
 
-    public function getId(): ?int { return $this->id; }
-    public function getNom(): ?string { return $this->nom; }
-    public function setNom(string $nom): static { $this->nom = $nom; return $this; }
-    public function getPrenom(): ?string { return $this->prenom; }
-    public function setPrenom(string $prenom): static { $this->prenom = $prenom; return $this; }
-    public function getNomComplet(): string { return $this->prenom . ' ' . $this->nom; }
-    public function getEmail(): ?string { return $this->email; }
-    public function setEmail(string $email): static { $this->email = $email; return $this; }
-    public function getMotDePasse(): ?string { return $this->motDePasse; }
-    public function setMotDePasse(string $motDePasse): static { $this->motDePasse = $motDePasse; return $this; }
-    public function getRole(): string { return $this->role; }
-    public function setRole(string $role): static { $this->role = $role; return $this; }
+    // AJOUTER UN UTILISATEUR
+    #[Route('/new', name: 'app_utilisateur_new', methods: ['GET', 'POST'])]
+    public function new(
+        Request $request,
+        EntityManagerInterface $entityManager
+    ): Response {
+        $utilisateur = new Utilisateur();
 
-    public function getResetToken(): ?string { return $this->resetToken; }
-    public function setResetToken(?string $resetToken): static { $this->resetToken = $resetToken; return $this; }
-    public function getResetTokenExpiresAt(): ?\DateTimeImmutable { return $this->resetTokenExpiresAt; }
-    public function setResetTokenExpiresAt(?\DateTimeImmutable $date): static { $this->resetTokenExpiresAt = $date; return $this; }
+        $form = $this->createForm(UtilisateurType::class, $utilisateur);
+        $form->handleRequest($request);
 
-    public function getPhoto(): ?string { return $this->photo; }
-    public function setPhoto(?string $photo): static { $this->photo = $photo; return $this; }
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->persist($utilisateur);
+            $entityManager->flush();
 
-    public function getUserIdentifier(): string { return (string) $this->email; }
-    public function getPassword(): ?string { return $this->motDePasse; }
-    public function getRoles(): array { return array_values(array_unique([$this->role, 'ROLE_USER'])); }
-    public function eraseCredentials(): void {}
+            $this->addFlash('success', 'Utilisateur ajouté avec succès.');
 
-    public function getProjetsCrees(): Collection { return $this->projetsCrees; }
-    public function getEstMembres(): Collection { return $this->estMembres; }
-    public function getTachesAffectees(): Collection { return $this->tachesAffectees; }
-    public function __toString(): string { return $this->getNomComplet(); }
+            return $this->redirectToRoute('app_utilisateur_index');
+        }
+
+        return $this->render('utilisateur/new.html.twig', [
+            'utilisateur' => $utilisateur,
+            'form' => $form,
+        ]);
+    }
+
+    // AFFICHER UN UTILISATEUR
+    #[Route('/{id}', name: 'app_utilisateur_show', methods: ['GET'])]
+    public function show(Utilisateur $utilisateur): Response
+    {
+        return $this->render('utilisateur/show.html.twig', [
+            'utilisateur' => $utilisateur,
+        ]);
+    }
+
+    // MODIFIER UN UTILISATEUR
+    #[Route('/{id}/edit', name: 'app_utilisateur_edit', methods: ['GET', 'POST'])]
+    public function edit(
+        Request $request,
+        Utilisateur $utilisateur,
+        EntityManagerInterface $entityManager
+    ): Response {
+        $form = $this->createForm(UtilisateurType::class, $utilisateur);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->flush();
+
+            $this->addFlash('success', 'Utilisateur modifié avec succès.');
+
+            return $this->redirectToRoute('app_utilisateur_index');
+        }
+
+        return $this->render('utilisateur/edit.html.twig', [
+            'utilisateur' => $utilisateur,
+            'form' => $form,
+        ]);
+    }
+
+    // SUPPRIMER UN UTILISATEUR
+    #[Route('/{id}', name: 'app_utilisateur_delete', methods: ['POST'])]
+    public function delete(
+        Request $request,
+        Utilisateur $utilisateur,
+        EntityManagerInterface $entityManager
+    ): Response {
+        if ($this->isCsrfTokenValid(
+            'delete' . $utilisateur->getId(),
+            $request->getPayload()->getString('_token')
+        )) {
+            $entityManager->remove($utilisateur);
+            $entityManager->flush();
+
+            $this->addFlash('success', 'Utilisateur supprimé avec succès.');
+        }
+
+        return $this->redirectToRoute('app_utilisateur_index');
+    }
 }
