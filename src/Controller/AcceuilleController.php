@@ -11,7 +11,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 class AcceuilleController extends AbstractController
 {
     #[Route('/acceuille', name: 'app_acceuille')]
-    #[IsGranted('IS_AUTHENTICATED_FULLY')]
+    #[IsGranted('IS_AUTHENTICATED_REMEMBERED')]
     public function index(ProjetRepository $repo): Response
     {
         $user = $this->getUser();
