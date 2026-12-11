@@ -39,9 +39,15 @@
     <details class="menu-section" open>
         <summary>Mon compte</summary>
         <ul>
-            <li><a href="#">Profil</a></li>
-            <li><a href="#">Mot de passe</a></li>
-            <li><a href="#">Déconnexion</a></li>
+            <li>
+                <a href="{{ path('app_profil') }}" class="{{ route == 'app_profil' ? 'active' : '' }}">Profil</a>
+            </li>
+            <li>
+                <form method="post" action="{{ path('app_profil_deconnexion') }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('profil_deconnexion') }}">
+                    <button type="submit" class="sidebar-logout">Déconnexion</button>
+                </form>
+            </li>
         </ul>
     </details>
 

@@ -1,0 +1,228 @@
+/* ===== Page profil : même style que la page de connexion =====
+   auth.css (fond animé, cartes blanches, champs, boutons) est chargé avant ce fichier. */
+
+.login-wrapper.profil-wrapper {
+    place-items: start center;
+    padding: 2rem 1rem 3rem;
+}
+
+.profil-inner {
+    width: 100%;
+    max-width: 960px;
+}
+
+/* En-tête */
+.login-wrapper .profil-header {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+/* Avatar : initiales ou photo de profil */
+.login-wrapper .profil-avatar {
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-dark), #16a4b0);
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    box-shadow: 0 4px 12px rgba(14, 124, 134, 0.35);
+}
+
+.login-wrapper .profil-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.login-wrapper .profil-avatar-grand {
+    width: 120px;
+    height: 120px;
+    font-size: 2.3rem;
+}
+
+.login-wrapper .profil-identite {
+    flex: 1;
+    min-width: 200px;
+}
+
+.login-wrapper .profil-identite h1 {
+    margin-bottom: 0.1rem;
+}
+
+.login-wrapper .profil-identite p {
+    color: #6b7280;
+    font-size: 0.925rem;
+}
+
+.login-wrapper .profil-badge {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    background: #e0f2f3;
+    color: var(--accent-dark);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.login-wrapper .profil-actions {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+/* Boutons secondaires (accueil, déconnexion) */
+.login-wrapper .profil-btn {
+    display: inline-block;
+    padding: 0.6rem 1rem;
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    background: #ffffff;
+    color: var(--accent) !important;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.login-wrapper .profil-btn:hover {
+    background: var(--accent);
+    color: #ffffff !important;
+}
+
+.login-wrapper .profil-btn-danger {
+    border-color: #b91c1c;
+    color: #b91c1c !important;
+}
+
+.login-wrapper .profil-btn-danger:hover {
+    background: #b91c1c;
+    color: #ffffff !important;
+}
+
+/* Messages */
+.profil-inner .success,
+.profil-inner .error {
+    margin: 1rem 0 0;
+}
+
+/* Statistiques */
+.login-wrapper .profil-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.login-wrapper .profil-stat {
+    padding: 1rem 1.25rem;
+    border-radius: 12px;
+    border-top: 4px solid var(--accent);
+    background: #ffffff;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    text-align: center;
+}
+
+.login-wrapper .profil-stat strong {
+    display: block;
+    font-size: 1.8rem;
+    color: var(--accent);
+}
+
+.login-wrapper .profil-stat span {
+    font-size: 0.85rem;
+    color: #6b7280;
+}
+
+/* Cartes */
+.login-wrapper .profil-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.login-wrapper .profil-card h2 {
+    margin-bottom: 1rem;
+    font-size: 1.15rem;
+    color: var(--accent);
+}
+
+/* Photo de profil */
+.login-wrapper .profil-photo-bloc {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.login-wrapper .profil-photo-form {
+    flex: 1;
+    min-width: 180px;
+}
+
+.login-wrapper .profil-photo-form input[type="file"] {
+    width: 100%;
+    font-size: 0.85rem;
+    color: #374151;
+}
+
+.login-wrapper .profil-photo-form input[type="file"]::file-selector-button {
+    margin-right: 0.75rem;
+    padding: 0.45rem 0.8rem;
+    border: none;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.login-wrapper .profil-photo-form .btn-submit {
+    margin-top: 0.75rem;
+}
+
+.login-wrapper .profil-photo-suppr {
+    margin-top: 1rem;
+}
+
+/* Détails du compte */
+.login-wrapper .profil-details {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.6rem 1rem;
+    font-size: 0.95rem;
+}
+
+.login-wrapper .profil-details dt {
+    font-weight: 600;
+    color: #374151;
+}
+
+.login-wrapper .profil-details dd {
+    color: #111827;
+    word-break: break-word;
+}
+
+.login-wrapper .profil-aide {
+    margin-top: 0.3rem;
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+
+/* Petits écrans */
+@media (max-width: 800px) {
+    .login-wrapper .profil-grid,
+    .login-wrapper .profil-stats {
+        grid-template-columns: 1fr;
+    }
+}
