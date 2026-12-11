@@ -4,13 +4,13 @@
 
 {% block stylesheets %}
     {{ parent() }}
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 {% endblock %}
 
 {% block body %}
 <div class="site">
 
-    
+    {% include 'acceuille/sidebar.html.twig' %}
 
     <main class="content">
         {# Contenu de la page : à mettre au fur et à mesure qu'on avance #}
