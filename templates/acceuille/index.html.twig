@@ -2,12 +2,19 @@
 
 {% block title %}Accueil{% endblock %}
 
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+{% endblock %}
+
 {% block body %}
-
-
 <div class="site">
-  
 
+    {% include 'acceuille/partials/sidebar.html.twig' %}
+
+    <main class="content">
+        {# Contenu de la page : à mettre au fur et à mesure qu'on avance #}
+    </main>
 
     <footer class="footer">
         <div class="wrap">© {{ 'now'|date('Y') }} TaskManager</div>
