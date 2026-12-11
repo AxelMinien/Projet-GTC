@@ -4,8 +4,6 @@
     <details class="menu-section" open>
         <summary>Mes projets</summary>
         <ul>
-            <li><a href="#">Refonte du site vitrine</a></li>
-            <li><a href="#">Application mobile</a></li>
             <li><a href="{{ path('app_projet_new') }}" class="{{ route == 'app_projet_new' ? 'active' : '' }}">Nouveau projet</a></li>
             <li><a href="#">Inviter des membres</a></li>
         </ul>
@@ -22,21 +20,10 @@
     </details>
 
     <details class="menu-section" open>
-        <summary>Tableau de bord</summary>
-        <ul>
-            <li><a href="#">Vue d'ensemble</a></li>
-            <li><a href="#">Avancement par projet</a></li>
-            <li><a href="#">Graphiques</a></li>
-        </ul>
-    </details>
-
-    <details class="menu-section" open>
         <summary>Recherche et filtres</summary>
         <ul>
             <li><a href="{{ path('app_utilisateur_index') }}">Par utilisateur</a></li>
-            <li><a href="#">Par statut</a></li>
             <li><a href="{{ path('app_projet_index') }}">Par projet</a></li>
-            <li><a href="#">Par priorité</a></li>
         </ul>
     </details>
 
