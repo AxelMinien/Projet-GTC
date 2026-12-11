@@ -15,18 +15,15 @@
         <div class="login-inner">
             <a class="login-brand" href="{{ path('app_acceuille') }}">TaskManager</a>
 
-            <form class="login-card" method="post">
+            <form class="login-card" method="post" action="{{ path('app_login') }}">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
                 <h1>Connexion</h1>
                 <p class="subtitle">Accédez à votre espace personnel</p>
 
                 {% for message in app.flashes('success') %}
                     <div class="success" role="status">✅ {{ message }}</div>
                 {% endfor %}
-
-                {% if utilisateur|default(false) %}
-                    <div class="success" role="status">✅ Connexion réussie ! Bienvenue {{ utilisateur.nomComplet }}</div>
-                    <meta http-equiv="refresh" content="3; url={{ path('app_acceuille') }}">
-                {% endif %}
 
                 {% if erreur|default(false) %}
                     <div class="error" role="alert">❌ {{ erreur }}</div>
@@ -62,7 +59,7 @@
                 </div>
 
                 <label class="checkbox-group">
-                    <input type="checkbox" name="remember" />
+                    <input type="checkbox" name="_remember_me" />
                     <span>Se souvenir de moi</span>
                 </label>
 
