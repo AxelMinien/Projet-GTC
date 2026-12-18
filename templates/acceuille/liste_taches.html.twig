@@ -1,0 +1,66 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ titre }}{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .liste-taches { color-scheme: light; color: #000; }
+        .liste-taches .table th,
+        .liste-taches .table td {
+            background-color: #6e7074 !important;
+            color: #fff !important;
+            border-color: #5a5c60 !important;
+        }
+        .liste-taches .btn-info      { background-color: #0dcaf0; border-color: #0dcaf0; color: #000; }
+        .liste-taches .btn-light     { background-color: #f8f9fa; border-color: #f8f9fa; color: #000; }
+        .liste-taches .btn-danger    { background-color: #dc3545; border-color: #dc3545; color: #fff; }
+        .liste-taches .btn-secondary { background-color: #6c757d; border-color: #6c757d; color: #fff; }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="liste-taches">
+    <h1>{{ titre }}</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Titre</th>
+                <th>Description</th>
+                <th>Statut</th>
+                <th>Priorite</th>
+                <th>DateEcheance</th>
+                <th>DateCreation</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for tache in taches %}
+                <tr>
+                    <td>{{ tache.titre }}</td>
+                    <td>{{ tache.description }}</td>
+                    <td>{{ tache.statut.value }}</td>
+                    <td>{{ tache.priorite.value }}</td>
+                    <td>{{ tache.dateEcheance ? tache.dateEcheance|date('Y-m-d') : '' }}</td>
+                    <td>{{ tache.dateCreation ? tache.dateCreation|date('Y-m-d H:i:s') : '' }}</td>
+                    <td>
+                        <a href="{{ path('app_tache_show', {'id': tache.id}) }}" class="btn btn-info">Show</a>
+                        <a href="{{ path('app_tache_edit', {'id': tache.id}) }}" class="btn btn-light">Edit</a>
+                        <form method="post" action="{{ path('app_tache_delete', {'id': tache.id}) }}" style="display:inline" onsubmit="return confirm('Supprimer cette tâche ?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ tache.id) }}">
+                            <button class="btn btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="7">no records found</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_tache_new') }}" class="btn btn-secondary">Create new</a>
+</div>
+{% endblock %}
