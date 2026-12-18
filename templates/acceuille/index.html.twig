@@ -15,9 +15,59 @@
 
     {% include 'acceuille/sidebar.html.twig' %}
 
-    <main class="content">
-        {# Contenu de la page : à mettre au fur et à mesure qu'on avance #}
-    </main>
+  <main class="content">
+    {% for projet in projets %}
+        <h1>{{ projet.nom }}</h1>
+        <p>{{ projet.description }} (créé le {{ projet.dateCreation|date('Y-m-d H:i:s') }})</p>
+        <p>
+            À faire : {{ projet.taches|filter(t => t.statut.value|lower == 'à faire')|length }} |
+            En cours : {{ projet.taches|filter(t => t.statut.value|lower == 'en cours')|length }} |
+            Terminées : {{ projet.taches|filter(t => t.statut.value|lower == 'terminée')|length }}
+        </p>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Titre</th>
+                    <th>Description</th>
+                    <th>Statut</th>
+                    <th>Priorite</th>
+                    <th>DateEcheance</th>
+                    <th>DateCreation</th>
+                    <th>actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for tache in projet.taches %}
+                    <tr>
+                        <td>{{ tache.titre }}</td>
+                        <td>{{ tache.description }}</td>
+                        <td>{{ tache.statut.value }}</td>
+                        <td>{{ tache.priorite.value }}</td>
+                        <td>{{ tache.dateEcheance ? tache.dateEcheance|date('Y-m-d') : '' }}</td>
+                        <td>{{ tache.dateCreation ? tache.dateCreation|date('Y-m-d H:i:s') : '' }}</td>
+                        <td>
+                            <a href="{{ path('app_tache_show', {'id': tache.id}) }}" class="btn btn-info">Show</a>
+                            <a href="{{ path('app_tache_edit', {'id': tache.id}) }}" class="btn btn-light">Edit</a>
+                            <form method="post" action="{{ path('app_tache_delete', {'id': tache.id}) }}" style="display:inline" onsubmit="return confirm('Supprimer cette tâche ?');">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ tache.id) }}">
+                                <button class="btn btn-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="7">no records found</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Aucun projet pour le moment.</p>
+    {% endfor %}
+
+    <a href="{{ path('app_tache_new') }}" class="btn btn-secondary">Create new</a>
+</main>
 
     <footer class="footer">
         <div class="wrap">© {{ 'now'|date('Y') }} TaskManager</div>

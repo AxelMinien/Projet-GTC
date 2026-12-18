@@ -14,8 +14,8 @@
         <ul>
             <li><a href="{{ path('app_tache_index') }}" class="{{ route == 'app_tache_index' ? 'active' : '' }}">Mes tâches</a></li>
             <li><a href="{{ path('app_tache_new') }}" class="{{ route == 'app_tache_new' ? 'active' : '' }}">Créer une tâche</a></li>
-            <li><a href="#">Affectées à moi</a></li>
-            <li><a href="#">Échéances proches</a></li>
+            <li><a href="{{ path('app_taches_affectees') }}" class="{{ route == 'app_taches_affectees' ? 'active' : '' }}">Affectées à moi</a></li>
+            <li><a href="{{ path('app_taches_echeances') }}" class="{{ route == 'app_taches_echeances' ? 'active' : '' }}">Échéances proches</a></li>
         </ul>
     </details>
 

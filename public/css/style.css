@@ -94,3 +94,43 @@ body {
     color: #fff;
     background: rgba(255, 255, 255, .05);
 }
+
+/* ---------- Page d'accueil : thème sombre + tableau gris comme les pages CRUD ---------- */
+.content,
+.content p,
+.content small { color: #c9d3e0; }
+
+.content h1 { color: #fff; }
+
+.content .table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 16px;
+}
+
+.content .table th,
+.content .table td {
+    background-color: #6e7074;
+    color: #fff;
+    border-color: #5a5c60;
+    box-shadow: none;
+    padding: 8px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.content .table th { font-weight: 600; }
+
+.content .btn {
+    display: inline-block;
+    padding: 6px 12px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+.content .btn-info      { background-color: #0dcaf0; border-color: #0dcaf0; color: #000; }
+.content .btn-light     { background-color: #f8f9fa; border-color: #f8f9fa; color: #000; }
+.content .btn-danger    { background-color: #dc3545; border-color: #dc3545; color: #fff; }
+.content .btn-secondary { background-color: #6c757d; border-color: #6c757d; color: #fff; }
