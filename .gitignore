@@ -12,3 +12,5 @@
 .env.local
 /var/
 /vendor/
+taskmanager/var/
+taskmanager/vendor/
