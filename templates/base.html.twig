@@ -50,10 +50,12 @@
         {% endif %}
     </head>
     <body>
-        <a href="{{ path('app_projet_index') }}" class="btn-solid btn-styled theme-info">projet</a>
-        <a href="{{ path('app_utilisateur_index') }}" class="btn-solid btn-styled theme-info">utilisateur</a>
-        <a href="{{ path('app_tache_index') }}" class="btn-solid btn-styled theme-info">tache</a>
-        <a href="{{ path('app_login') }}" class="btn-solid btn-styled theme-info">login</a>
+        {% block navigation %}
+            <a href="{{ path('app_projet_index') }}" class="btn-solid btn-styled theme-info">projet</a>
+            <a href="{{ path('app_tache_index') }}" class="btn-solid btn-styled theme-info">tache</a>
+            <a href="{{ path('app_profil') }}" class="btn-solid btn-styled theme-info">profil</a>
+            <a href="{{ path('app_login') }}" class="btn-solid btn-styled theme-info">login</a>
+         {% endblock %}
         {% block body %}{% endblock %}
     </body>
 </html>

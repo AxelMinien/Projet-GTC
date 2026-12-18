@@ -7,6 +7,9 @@
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 {% endblock %}
 
+{# Cache la barre de boutons de base.html.twig uniquement sur l'accueil #}
+{% block navigation %}{% endblock %}
+
 {% block body %}
 <div class="site">
 

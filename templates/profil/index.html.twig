@@ -1,0 +1,189 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon profil{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/profil.css') }}">
+{% endblock %}
+
+{# Cache la barre de boutons de base.html.twig, comme sur la page de connexion #}
+{% block navigation %}{% endblock %}
+
+{% block body %}
+    {% set libelles = {'ROLE_ADMIN': 'Administrateur', 'ROLE_USER': 'Utilisateur'} %}
+    {% set initiales = (utilisateur.prenom|first ~ utilisateur.nom|first)|upper %}
+
+    <main class="login-wrapper profil-wrapper">
+        <div class="profil-inner">
+
+            <a class="login-brand" href="{{ path('app_acceuille') }}">TaskManager</a>
+
+            {# ===== En-tête ===== #}
+            <section class="login-card profil-header">
+                <div class="profil-avatar" aria-hidden="true">
+                    {% if utilisateur.photo %}
+                        <img src="{{ asset('uploads/profils/' ~ utilisateur.photo) }}" alt="">
+                    {% else %}
+                        {{ initiales }}
+                    {% endif %}
+                </div>
+
+                <div class="profil-identite">
+                    <h1>{{ utilisateur.nomComplet }}</h1>
+                    <p>{{ utilisateur.email }}</p>
+                    <span class="profil-badge">{{ libelles[utilisateur.role]|default(utilisateur.role) }}</span>
+                </div>
+
+                <div class="profil-actions">
+                    <a class="profil-btn" href="{{ path('app_acceuille') }}">Accueil</a>
+                    <form method="post" action="{{ path('app_profil_deconnexion') }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('profil_deconnexion') }}">
+                        <button type="submit" class="profil-btn">Se déconnecter</button>
+                    </form>
+                </div>
+            </section>
+
+            {# ===== Messages ===== #}
+            {% for message in app.flashes('success') %}
+                <div class="success" role="status">✅ {{ message }}</div>
+            {% endfor %}
+            {% for message in app.flashes('error') %}
+                <div class="error" role="alert">❌ {{ message }}</div>
+            {% endfor %}
+
+            {# ===== Statistiques ===== #}
+            <section class="profil-stats">
+                <div class="profil-stat">
+                    <strong>{{ utilisateur.projetsCrees|length }}</strong>
+                    <span>Projets créés</span>
+                </div>
+                <div class="profil-stat">
+                    <strong>{{ utilisateur.estMembres|length }}</strong>
+                    <span>Projets rejoints</span>
+                </div>
+                <div class="profil-stat">
+                    <strong>{{ utilisateur.tachesAffectees|length }}</strong>
+                    <span>Tâches affectées</span>
+                </div>
+            </section>
+
+            <div class="profil-grid">
+
+                {# ===== Photo de profil ===== #}
+                <section class="login-card profil-card">
+                    <h2>Photo de profil</h2>
+
+                    <div class="profil-photo-bloc">
+                        <div class="profil-avatar profil-avatar-grand" id="apercu-photo" aria-hidden="true">
+                            {% if utilisateur.photo %}
+                                <img src="{{ asset('uploads/profils/' ~ utilisateur.photo) }}" alt="">
+                            {% else %}
+                                {{ initiales }}
+                            {% endif %}
+                        </div>
+
+                        <form class="profil-photo-form" method="post" action="{{ path('app_profil_photo') }}" enctype="multipart/form-data">
+                            <input type="hidden" name="_token" value="{{ csrf_token('profil_photo') }}">
+                            <label for="photo">Choisir une image</label>
+                            <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp" required>
+                            <p class="profil-aide">JPG, PNG ou WebP, 2 Mo maximum.</p>
+                            <button type="submit" class="btn-submit">Enregistrer la photo</button>
+                        </form>
+                    </div>
+
+                    {% if utilisateur.photo %}
+                        <form class="profil-photo-suppr" method="post" action="{{ path('app_profil_photo_supprimer') }}" onsubmit="return confirm('Supprimer votre photo de profil ?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('profil_photo_supprimer') }}">
+                            <button type="submit" class="profil-btn profil-btn-danger">Supprimer la photo</button>
+                        </form>
+                    {% endif %}
+                </section>
+
+                {# ===== Détails du compte (lecture seule) ===== #}
+                <section class="login-card profil-card">
+                    <h2>Détails du compte</h2>
+                    <dl class="profil-details">
+                        <dt>Identifiant</dt>
+                        <dd>n° {{ utilisateur.id }}</dd>
+                        <dt>Prénom</dt>
+                        <dd>{{ utilisateur.prenom }}</dd>
+                        <dt>Nom</dt>
+                        <dd>{{ utilisateur.nom }}</dd>
+                        <dt>E-mail</dt>
+                        <dd>{{ utilisateur.email }}</dd>
+                        <dt>Rôle</dt>
+                        <dd>{{ libelles[utilisateur.role]|default(utilisateur.role) }}</dd>
+                    </dl>
+                </section>
+
+                {# ===== Modifier les informations ===== #}
+                <form class="login-card profil-card" method="post" action="{{ path('app_profil_infos') }}">
+                    <h2>Modifier mes informations</h2>
+                    <input type="hidden" name="_token" value="{{ csrf_token('profil_infos') }}">
+
+                    <div class="form-group">
+                        <label for="prenom">Prénom</label>
+                        <input type="text" id="prenom" name="prenom" value="{{ utilisateur.prenom }}" maxlength="100" autocomplete="given-name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nom">Nom</label>
+                        <input type="text" id="nom" name="nom" value="{{ utilisateur.nom }}" maxlength="100" autocomplete="family-name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Adresse e-mail</label>
+                        <input type="email" id="email" name="email" value="{{ utilisateur.email }}" maxlength="180" autocomplete="email" required>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Enregistrer</button>
+                </form>
+
+                {# ===== Changer le mot de passe ===== #}
+                <form class="login-card profil-card" method="post" action="{{ path('app_profil_mdp') }}">
+                    <h2>Changer mon mot de passe</h2>
+                    <input type="hidden" name="_token" value="{{ csrf_token('profil_mdp') }}">
+
+                    <div class="form-group">
+                        <label for="mot_de_passe_actuel">Mot de passe actuel</label>
+                        <input type="password" id="mot_de_passe_actuel" name="mot_de_passe_actuel" placeholder="••••••••" autocomplete="current-password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nouveau_mot_de_passe">Nouveau mot de passe</label>
+                        <input type="password" id="nouveau_mot_de_passe" name="nouveau_mot_de_passe" placeholder="••••••••" autocomplete="new-password" minlength="8" required>
+                        <p class="profil-aide">8 caractères minimum.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmation">Confirmer le nouveau mot de passe</label>
+                        <input type="password" id="confirmation" name="confirmation" placeholder="••••••••" autocomplete="new-password" minlength="8" required>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Changer le mot de passe</button>
+                </form>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Aperçu de la photo choisie avant de l'enregistrer
+        (function () {
+            var champ = document.getElementById('photo');
+            var apercu = document.getElementById('apercu-photo');
+            if (!champ || !apercu) { return; }
+            champ.addEventListener('change', function () {
+                var fichier = champ.files && champ.files[0];
+                if (!fichier || !fichier.type.match(/^image\/(jpeg|png|webp)$/)) { return; }
+                apercu.innerHTML = '';
+                var img = document.createElement('img');
+                img.alt = '';
+                img.src = URL.createObjectURL(fichier);
+                apercu.appendChild(img);
+            });
+        })();
+    </script>
+{% endblock %}

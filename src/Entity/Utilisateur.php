@@ -43,6 +43,10 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(name: 'reset_token_expires_at', type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $resetTokenExpiresAt = null;
 
+    // Nom du fichier de la photo de profil (stockée dans public/uploads/profils/)
+    #[ORM\Column(name: 'photo', length: 255, nullable: true)]
+    private ?string $photo = null;
+
     #[ORM\OneToMany(targetEntity: Projet::class, mappedBy: 'createur')]
     private Collection $projetsCrees;
 
@@ -76,6 +80,9 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     public function setResetToken(?string $resetToken): static { $this->resetToken = $resetToken; return $this; }
     public function getResetTokenExpiresAt(): ?\DateTimeImmutable { return $this->resetTokenExpiresAt; }
     public function setResetTokenExpiresAt(?\DateTimeImmutable $date): static { $this->resetTokenExpiresAt = $date; return $this; }
+
+    public function getPhoto(): ?string { return $this->photo; }
+    public function setPhoto(?string $photo): static { $this->photo = $photo; return $this; }
 
     public function getUserIdentifier(): string { return (string) $this->email; }
     public function getPassword(): ?string { return $this->motDePasse; }
